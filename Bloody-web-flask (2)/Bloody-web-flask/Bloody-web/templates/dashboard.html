@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Bloody Web</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body data-role="{{ role }}">
+  <header class="topbar">
+    <h1 class="logo">Bloody <span>Web</span></h1>
+    <div class="who">
+      <div>
+        <strong>{{ org_name }}</strong>
+        <small>
+          {% if role == 'Hospital_Staff' %}Hospital
+          {% elif role == 'Bank_Staff' %}Donation Center
+          {% else %}System Admin{% endif %}
+        </small>
+      </div>
+      <button type="button" class="logout" id="logoutBtn">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div id="stockSections"></div>
+
+    <section class="panel" id="updatePanel" hidden>
+      <h2><i class="fa-solid fa-droplet"></i> Update stock</h2>
+      <form id="updateForm" class="inline-form">
+        <select id="updateType" required></select>
+        <input type="number" id="updateAmount" min="1" placeholder="Units" required>
+        <button type="submit" class="btn add" data-sign="1">Add</button>
+        <button type="submit" class="btn remove" data-sign="-1">Remove</button>
+      </form>
+    </section>
+
+    <section class="panel" id="transferPanel" hidden>
+      <h2><i class="fa-solid fa-truck-medical"></i> Send blood to a hospital</h2>
+      <form id="transferForm" class="inline-form">
+        <select id="transferHospital" required></select>
+        <select id="transferType" required></select>
+        <input type="number" id="transferQty" min="1" placeholder="Units" required>
+        <button type="submit" class="btn add">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <p class="toast" id="toast"></p>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
